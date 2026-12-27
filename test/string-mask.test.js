@@ -8,6 +8,19 @@ describe('mask-formatter', function() {
         processed.valid.should.be.eql(p.valid);
     }
 
+    describe('optional digits:', function() {
+        it('rejects letters left over after optional digits without changing the formatted result', function() {
+            test({text: '1abc', pattern: '9999', expected: '1', valid: false});
+            test({text: 'abc', pattern: '9999', expected: '', valid: false});
+            test({text: 'a12', pattern: '9999', options: {reverse: true}, expected: '12', valid: false});
+        });
+
+        it('allows fewer digits and lets a later token match the next character', function() {
+            test({text: '12', pattern: '9999', expected: '12', valid: true});
+            test({text: '1a', pattern: '99S', expected: '1a', valid: true});
+        });
+    });
+
     describe('number:', function() {
         var p = {
             text: '7612345678980',

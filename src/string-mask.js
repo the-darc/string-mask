@@ -209,6 +209,9 @@
                 } else if (recursive.length > 0 && vc) {
                     valid = false;
                     break;
+                } else if (vc && !hasMoreTokens(pattern2, patternPos + steps.inc, steps.inc)) {
+                    // No later token can consume the character skipped by this optional digit.
+                    valid = false;
                 }
             } else if (token.pattern.test(vc)) {
                 // if token isn't optional the value char must match the token pattern
